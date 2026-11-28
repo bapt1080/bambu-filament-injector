@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Options - Bambu Filament Injector</title><link rel="stylesheet" href="popup.css">
+<style>body{width:auto;max-width:640px;margin:20px auto;padding:0 16px}fieldset{margin-bottom:12px}</style></head>
+<body>
+<h1>Bambu Filament Injector - options</h1>
+<fieldset>
+  <legend>Programme d'injection</legend>
+  <div id="hostState" class="muted">Vérification…</div>
+  <button type="button" id="btnTest">Tester la connexion</button>
+</fieldset>
+<fieldset>
+  <legend>Imprimante et compte</legend>
+  <label>Imprimante par défaut<select id="printer"><option value="">Automatique (P2S 0.4 si présente)</option></select></label>
+  <label>Dossier utilisateur Bambu (compte)<select id="uid"><option value="">Automatique (compte connecté dans Studio)</option></select></label>
+</fieldset>
+<fieldset>
+  <legend>Si Bambu Studio est ouvert</legend>
+  <label class="check"><input type="radio" name="studioBehavior" value="ask"> Me demander</label>
+  <label class="check"><input type="radio" name="studioBehavior" value="close"> Le fermer automatiquement s'il n'y a pas de projet non enregistré</label>
+  <label class="check"><input type="checkbox" id="relaunch"> Relancer Bambu Studio après l'injection</label>
+  <label>Chemin de bambu-studio.exe (facultatif)<input id="studioExe" placeholder="C:\Program Files\Bambu Studio\bambu-studio.exe"></label>
+</fieldset>
+<fieldset>
+  <legend>Valeurs</legend>
+  <label class="check"><input type="checkbox" id="withK"> Écrire le pressure advance (K) du site par défaut</label>
+  <label class="check"><input type="checkbox" id="colorInName"> Mettre la couleur dans le nom du filament</label>
+</fieldset>
+<div class="buttons"><span id="saved" class="muted"></span><button type="button" id="btnSave" class="primary">Enregistrer</button></div>
+<script src="options.js"></script>
+</body>
+</html>

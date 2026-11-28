@@ -1,0 +1,33 @@
+# Secrets — never commit these
+keys-private/
+*.pem
+*.key
+id_rsa
+.env
+.env.*
+
+# Downloads and build output
+vendor/*.zip
+vendor/*.zip.*
+vendor/*.part
+release/
+dist/
+build/
+
+# Caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+tests/fixtures/.cache/
+tests/fixtures/bbl_profiles.tar.xz
+tests/fixtures/user_snapshot/
+tests/js/node_modules/
+.venv/
+venv/
+*.egg-info/
+
+# Tool / OS files
+.DS_Store
+Thumbs.db
+*.log

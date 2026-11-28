@@ -1,0 +1,57 @@
+# Tests on every push and pull request.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38  # v6.5.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/js/package-lock.json
+
+      - name: Install test tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+          # PowerShell: run the installer test in -TestMode
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq wget
+          wget -q https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/powershell-7.7.0-linux-x64.tar.gz
+          sudo mkdir -p /opt/pwsh
+          sudo tar -xzf powershell-7.7.0-linux-x64.tar.gz -C /opt/pwsh
+          sudo ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
+          rm powershell-7.7.0-linux-x64.tar.gz
+
+      - name: Fetch test fixtures (BBL profiles, AGPL-3.0, not in this repo)
+        run: python tools/fetch_bbl_profiles.py
+
+      - name: Fetch official Python embed (SHA-256 checked)
+        run: python tools/fetch_python_embed.py
+
+      - name: pytest
+        run: python -m pytest tests -q
+
+      - name: Node tests
+        working-directory: tests/js
+        run: |
+          npm ci
+          node --test

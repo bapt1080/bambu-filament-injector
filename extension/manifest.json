@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Bambu Filament Injector",
+  "version": "1.0.0",
+  "description": "Crée dans Bambu Studio le filament de la page ouverte (preset perso visible dans l'AMS), en un clic.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkxdsrp34RqS5s0+UIe0pYLlR76kpALzK8cbz4x9RbXlgubS+GjmvdMkPmBoNn7EnCAWGXlRy8cfQTqQYveWr91kPfoIdZygtd5fjLU1DTrmpDcKEuOq0AYWUGs7qp1bXvnjkDpMosZ9gHgK7aLwOwMvccBZrA2d/aKdFRJPJzS8kgm9SaY3cTf+2dnus4TcSqvPvcfVzl6Vpo3nhrsyxAAdZGychWh8xKFtgHm2FKJxcVbNOukrYe4x56pDwxbopeAlFRH73dLt8Ho+x5YsWZpYv3fsLwNQXSBftglVlLCfhZP7tH+siKU7Xycx9xrXksg4/CT8LHi/K8L/4+zvtJwIDAQAB",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Injecter ce filament dans Bambu Studio",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging",
+    "storage",
+    "notifications"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

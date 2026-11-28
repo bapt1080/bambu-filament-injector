@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bambu Filament Injector</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon48.png" alt="" width="24" height="24">
+  <h1>Injecter dans Bambu Studio</h1>
+  <a href="#" id="openOptions" title="Options">⚙</a>
+</header>
+
+<div id="hostMissing" class="box warn" hidden>
+  <strong>Le petit programme d'injection n'est pas installé.</strong>
+  <ol>
+    <li>Dans le dossier téléchargé, double-clique sur <code>Installer.cmd</code>.</li>
+    <li>Reviens ici et rouvre cette fenêtre.</li>
+  </ol>
+  <small id="hostMissingDetail"></small>
+</div>
+
+<div id="source" class="muted"></div>
+
+<form id="form" autocomplete="off">
+  <fieldset>
+    <legend>Filament</legend>
+    <div class="row3">
+      <label>Marque<input name="vendor" required maxlength="48"></label>
+      <label>Type<select name="type" id="type"></select></label>
+      <label>Série<input name="serial" required maxlength="48" title="Ex. Basic, Silk, + 2-0"></label>
+    </div>
+    <div class="row3">
+      <label>Couleur<input name="color_name" maxlength="40"></label>
+      <label>Hex<span class="color"><input type="color" id="colorPicker"><input name="color" pattern="#[0-9A-Fa-f]{6}" maxlength="7"></span></label>
+      <label>Prix /kg <span id="cur" class="muted"></span><input name="cost_per_kg" inputmode="decimal"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Réglages</legend>
+    <div class="row3">
+      <label>Buse min °C<input name="nozzle_min" inputmode="numeric"></label>
+      <label>Buse max °C<input name="nozzle_max" inputmode="numeric"></label>
+      <label>Buse °C <small>(auto)</small><input name="nozzle_temp" inputmode="numeric" placeholder="auto"></label>
+    </div>
+    <div class="row3">
+      <label>Plateau min °C<input name="bed_min" inputmode="numeric"></label>
+      <label>Plateau max °C<input name="bed_max" inputmode="numeric"></label>
+      <label>Plateau °C <small>(auto)</small><input name="bed_temp" inputmode="numeric" placeholder="auto"></label>
+    </div>
+    <div class="row3">
+      <label>Densité g/cm³<input name="density" inputmode="decimal"></label>
+      <label>Diamètre mm<input name="diameter" inputmode="decimal"></label>
+      <label>Ratio de débit<input name="flow_ratio" inputmode="decimal"></label>
+    </div>
+    <div class="row3">
+      <label>Débit vol. max mm³/s<input name="max_volumetric_speed" inputmode="decimal"></label>
+      <label>Ramollissement °C<input name="softening_temp" inputmode="numeric"></label>
+      <label>Caisson °C<input name="chamber_temp" inputmode="numeric"></label>
+    </div>
+    <div class="row2">
+      <label>Pressure advance (K)<input name="k_value" inputmode="decimal"></label>
+      <label class="check"><input type="checkbox" id="withK"> écrire le K <small>(déconseillé : calibrage par buse)</small></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Bambu Studio</legend>
+    <label>Imprimante<select id="printer"></select></label>
+    <label>Preset de base<select id="base"></select></label>
+    <div class="name">Nom : <code id="presetName"></code></div>
+    <div id="clientErrors" class="err"></div>
+  </fieldset>
+
+  <div class="buttons">
+    <button type="button" id="btnPreview">Aperçu</button>
+    <button type="button" id="btnInject" class="primary">Injecter dans Bambu Studio</button>
+  </div>
+</form>
+
+<div id="studioBox" class="box warn" hidden>
+  <div id="studioMsg"></div>
+  <div class="buttons">
+    <button type="button" id="btnCloseInject" class="primary">Fermer Studio et injecter</button>
+    <button type="button" id="btnRetry">Je l'ai fermé : réessayer</button>
+  </div>
+</div>
+
+<div id="result"></div>
+<details id="jsonBox" hidden><summary>JSON généré</summary><pre id="json"></pre></details>
+
+<script src="lib/mapping.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
