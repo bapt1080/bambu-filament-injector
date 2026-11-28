@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bambu_core as core  # noqa: E402
 import studio_win  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 MAX_IN = 1024 * 1024
 MAX_OUT = 1024 * 1024 - 64
 

@@ -15,7 +15,7 @@ connues de ton Bambu Studio sont proposées dans les options.
 
 ![Aperçu de l'extension](docs/popup-apercu.png)
 
-**v1.0.0 n'a pas encore été validée sur un Windows réel ni dans l'AMS d'une imprimante.**
+**v1.0.1 n'a pas encore été validée sur un Windows réel ni dans l'AMS d'une imprimante.**
 Les tests automatiques ont tourné sous Linux (faux dossier Bambu Studio + vrai Chrome).
 
 ## Installation (Windows, une seule fois, sans droits administrateur)
@@ -23,7 +23,7 @@ Les tests automatiques ont tourné sous Linux (faux dossier Bambu Studio + vrai 
 Tu n'as **pas** besoin d'installer Python : le zip de release contient déjà une copie
 officielle (python.org), vérifiée par empreinte SHA-256.
 
-1. Télécharge `BambuFilamentInjector-1.0.0.zip` depuis la page
+1. Télécharge `BambuFilamentInjector-1.0.1.zip` depuis la page
    [Releases](https://github.com/bapt1080/bambu-filament-injector/releases) de ce dépôt.
 2. Décompresse-le (n'importe où, par ex. Téléchargements).
 3. Double-clique sur **`Installer.cmd`**.
@@ -186,7 +186,7 @@ avec le zip en pièce jointe.
 
 ## Limites
 
-- v1.0.0 n'a pas été testée sur Windows, ni avec un vrai Bambu Studio, ni dans
+- v1.0.1 n'a pas été testée sur Windows, ni avec un vrai Bambu Studio, ni dans
   l'AMS d'une imprimante.
 - La détection, la fermeture propre et la relance de Studio sont du code Windows
   non exécuté dans la CI Linux (elles sont testées avec des bouchons).

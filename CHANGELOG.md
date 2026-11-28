@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-11-28
+
+- Fix the release and CI workflows: fetching the Bambu Studio test profiles
+  failed on a clean checkout (sparse-checkout cone mode rejected a file path).
+  No change to the extension or the helper.
+
 ## 1.0.0 — 2026-11-28
 
 First public release.

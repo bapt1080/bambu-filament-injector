@@ -65,11 +65,14 @@ def _clone(dest_parent):
         stdout=sys.stderr)
     subprocess.check_call(["git", "-C", work, "fetch", "--depth", "1", "origin", BBL_COMMIT],
                           stdout=sys.stderr)
-    subprocess.check_call(["git", "-C", work, "checkout", BBL_COMMIT], stdout=sys.stderr)
+    # Non-cone mode: the pattern list includes a single file (BBL.json),
+    # which cone mode rejects ("is not a directory").
     subprocess.check_call(
-        ["git", "-C", work, "sparse-checkout", "set",
-         "resources/profiles/BBL.json", "resources/profiles/BBL/machine", "resources/profiles/BBL/filament"],
+        ["git", "-C", work, "sparse-checkout", "set", "--no-cone",
+         "/resources/profiles/BBL.json", "/resources/profiles/BBL/machine/",
+         "/resources/profiles/BBL/filament/"],
         stdout=sys.stderr)
+    subprocess.check_call(["git", "-C", work, "checkout", BBL_COMMIT], stdout=sys.stderr)
     src = os.path.join(work, "resources", "profiles")
     dest = os.path.join(dest_parent, "system")
     if os.path.isdir(dest):
